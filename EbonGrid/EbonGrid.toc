@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Ebon Grid
+## Notes: Continuous Extended and Warband bank grids for Project Ebonhold. /ebgrid
+## Version: 1.0.0
+## OptionalDeps: ProjectEbonhold
+## SavedVariables: EbonGridDB
+EbonGrid.lua
