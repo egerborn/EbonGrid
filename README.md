@@ -2,9 +2,9 @@
 
 <div align="center">
 
-**Project Ebonhold · World of Warcraft 3.3.5a · v1.0.0**
+**Project Ebonhold · World of Warcraft 3.3.5a · v1.0.2**
 
-**[Download EbonGrid-1.0.0.zip](https://github.com/egerborn/EbonGrid/releases/download/v1.0.0/EbonGrid-1.0.0.zip)** · [Release notes](https://github.com/egerborn/EbonGrid/releases/tag/v1.0.0) · [Report a problem](https://github.com/egerborn/EbonGrid/issues/new)
+**[Download EbonGrid-1.0.2.zip](https://github.com/egerborn/EbonGrid/releases/download/v1.0.2/EbonGrid-1.0.2.zip)** · [Release notes](https://github.com/egerborn/EbonGrid/releases/tag/v1.0.2) · [Report a problem](https://github.com/egerborn/EbonGrid/issues/new)
 
 </div>
 
@@ -14,11 +14,11 @@ With sixteen 26-slot bags, the default layout fits **416 slots into 28 rows**. T
 
 ## Install
 
-1. Close WoW and download **[EbonGrid-1.0.0.zip](https://github.com/egerborn/EbonGrid/releases/download/v1.0.0/EbonGrid-1.0.0.zip)**.
+1. Close WoW and download **[EbonGrid-1.0.2.zip](https://github.com/egerborn/EbonGrid/releases/download/v1.0.2/EbonGrid-1.0.2.zip)**.
 2. Extract the **EbonGrid** folder into `Interface\AddOns`. Check that `Interface\AddOns\EbonGrid\EbonGrid.toc` exists.
 3. Start the game, visit a banker and open **Extended Bank** or **Warband Bank**. The grid appears automatically.
 
-Upgrading from a preview? Replace the old EbonGrid folder. Your saved settings carry over.
+Upgrading? Replace the old EbonGrid folder. Your saved settings carry over.
 
 ## At the bank
 
@@ -27,8 +27,10 @@ Upgrading from a preview? Replace the old EbonGrid folder. Your saved settings c
 | **Gold backpack** in the upper right | Hide the equipped bags to give their space to the grid. Click again to bring them back. |
 | **Hover over an equipped bag** | Highlight its slots, including empty ones, without scrolling. |
 | **Left-click an equipped bag** | Jump to its first row. |
-| **Slot size − / +** | Fit more columns or make the items larger. |
+| **Slot size − / +** | Resize item slots and equipped bags together. |
 | **Click the percentage** | Reset the current bank to 100% (15 columns). |
+
+**New in v1.0.2** · Equipped bags match the size and spacing of your item slots. When a row fills up, the remaining bags wrap onto the next row. At 125% with 16 bags, you’ll see 12 on the first row and 4 on the second. The grid uses the space left above them.
 
 **Each bank remembers its own slot size.** The backpack toggle applies to both. Search, Sort, Purchase and the Warband gold controls remain available. Your inventory and regular bank keep their usual layout.
 

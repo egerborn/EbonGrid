@@ -136,32 +136,59 @@ end
 
 -- ExtBank restores the strip and original viewport on every redraw.
 -- Use the native Purchase row as the lower limit, including on paged banks.
-local function layoutBags(view)
+local function layoutBags(view,pitch)
     local purchase=ExtBankPurchaseButton
     local bag=ExtBankBagSlot1
     if not purchase or not bag or not bag:IsShown() then return end
     toggle=toggle or makeToggle()
     toggle:Show()
-    if not db.hideBags then toggle:LockHighlight() return end
-    toggle:UnlockHighlight()
+    if db.hideBags then toggle:UnlockHighlight() else toggle:LockHighlight() end
     local _,_,_,_,top=view:GetPoint(1)
     local _,_,_,_,bottom=purchase:GetPoint(1)
     local room=top-bottom-6
     if room<=view:GetHeight() then return end
+    local slots,arrows={},{}
     for i=1,16 do
         local slot=_G["ExtBankBagSlot"..i]
-        if slot then slot:Hide() end
+        if slot and slot:IsShown() then slots[#slots+1]=slot end
     end
-    -- The two page arrows are unnamed, unlike the equipped bag buttons.
+    -- Ebonhold positions the two unnamed page arrows in the last column.
     for _,btn in ipairs({ExtBankFrame:GetChildren()}) do
         if btn:IsShown() and btn:IsObjectType("Button") and not btn:GetName()
             and btn:GetWidth()==24 and btn:GetHeight()==24 then
             local anchor,parent,_,x,y=btn:GetPoint(1)
             if anchor=="TOPLEFT" and parent==ExtBankFrame and math.abs(x-375)<1
-                and y<top-view:GetHeight() and y>bottom then btn:Hide() end
+                and y<top-view:GetHeight() and y>bottom then
+                arrows[#arrows+1]={button=btn,y=y}
+            end
         end
     end
-    view:SetHeight(room)
+    if db.hideBags then
+        for _,slot in ipairs(slots) do slot:Hide() end
+        for _,arrow in ipairs(arrows) do arrow.button:Hide() end
+        view:SetHeight(room)
+        return
+    end
+
+    -- Equipped bags and item cells use the same 37-unit button and 41-unit pitch.
+    -- Reserve the arrow gutter on every page, even a partly filled last page.
+    table.sort(arrows,function(a,b) return a.y>b.y end)
+    local space=view:GetWidth()-#arrows*26
+    local perRow=math.max(1,math.min(columns,math.floor(space/pitch+.0001)))
+    local capacity=#arrows>0 and math.max(14,#slots) or #slots
+    local strip=math.max(math.ceil(capacity/perRow)*pitch,#arrows>0 and 24 or 0)
+    local scale=pitch/41
+    view:SetHeight(math.max(view:GetHeight(),room-strip))
+    for i,slot in ipairs(slots) do
+        local row=math.floor((i-1)/perRow)
+        slot:SetScale(scale)
+        slot:ClearAllPoints()
+        slot:SetPoint("TOPLEFT",view,"BOTTOMLEFT",2+((i-1)%perRow)*41,-2-row*41-3/scale)
+    end
+    for i,arrow in ipairs(arrows) do
+        arrow.button:ClearAllPoints()
+        arrow.button:SetPoint("CENTER",view,"BOTTOMLEFT",space+(i-.5)*26,-strip/2-3)
+    end
 end
 
 -- One whole column per step keeps rows aligned with the viewport edges.
@@ -237,9 +264,9 @@ local function render(view,child,full)
         buttons=buttons+1
     end
     if buttons==0 then return end
-    layoutBags(view)
     local width=view:GetWidth()
     local pitch=width/columns
+    layoutBags(view,pitch)
     local rows=math.ceil(buttons/columns)
     -- Avoid a scrollbar for just a few pixels of the final row.
     local fit=view:GetHeight()/rows
@@ -292,6 +319,12 @@ local function render(view,child,full)
 end
 
 local function redraw()
+    -- Ebonhold has just restored the native anchors. Restore scale too,
+    -- including when the addon is disabled or falls back to native layout.
+    for i=1,16 do
+        local slot=_G["ExtBankBagSlot"..i]
+        if slot and slot:GetScale()~=1 then slot:SetScale(1) end
+    end
     if sizeBar then sizeBar:Hide() end
     if toggle then toggle:Hide() end
     local view=ExtBankScrollFrame
